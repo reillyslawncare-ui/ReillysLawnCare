@@ -329,6 +329,14 @@ footer small{display:block;max-width:1240px;margin:32px auto 0;padding-top:18px;
   catch { e.target.textContent = 'Select the text above to copy'; }
  });
  document.getElementById('yr').textContent = new Date().getFullYear();
+ const track = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch {} };
+ document.addEventListener('click', e => {
+  const l = e.target.closest('a[href]'); if (!l) return;
+  const h = l.getAttribute('href');
+  if (h.startsWith('tel:')) track('phone_call_click', {link_location: l.closest('header,section,footer,aside')?.id || l.closest('header,footer,aside')?.tagName.toLowerCase() || 'page'});
+  else if (h.startsWith('sms:')) track('text_message_click', {from_form: l.id === 'smsLink'});
+ });
+ f.addEventListener('submit', () => { if (done.classList.contains('on')) track('generate_lead', {method: 'estimate_form'}); });
 }
 </script>
 </body>
