@@ -125,6 +125,35 @@ label.chip:has(input:checked){background:var(--pine);border-color:var(--pine);co
 #done.on{display:block}
 #done p{margin:0 0 8px;color:var(--soft)}
 #done pre{white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;background:var(--bg);border-radius:4px;padding:12px;border:1px solid var(--line);margin:10px 0 14px}
+/* booking */
+.book{background:var(--alt)}
+.bk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+.bk .step{margin:0 0 26px}
+.bk .step h3{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.bk .step h3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pine);color:var(--lime);font:700 16px Barlow,sans-serif}
+.lots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.lot{position:relative;display:block;cursor:pointer;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:16px 18px;
+ background-image:repeating-linear-gradient(105deg,transparent 0 22px,rgba(29,77,48,.05) 22px 44px)}
+.lot input{position:absolute;opacity:0;pointer-events:none}
+.lot .sz{display:block;font-weight:600}
+.lot .pr{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:38px;line-height:1.1;color:var(--field)}
+.lot .pr small{font:500 14px Barlow,sans-serif;color:var(--soft)}
+.lot:has(input:checked){border-color:var(--field);box-shadow:0 0 0 3px var(--lime)}
+.lot:focus-within{outline:3px solid var(--lime);outline-offset:2px}
+:root[data-theme=dark] .lot .pr{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lot .pr{color:var(--lime)}}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.bk form{background:var(--bg)}
+.sum{position:sticky;top:90px;background:var(--pine);color:#fff;border-radius:6px;padding:26px;background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.04) 0 60px,transparent 60px 120px)}
+.sum h3{color:var(--lime);margin-bottom:12px}
+.sum dl{margin:0 0 18px;display:grid;gap:10px}
+.sum dt{font-size:13px;opacity:.7}.sum dd{margin:0;font-weight:600}
+.sum .tot{font-family:"Barlow Condensed",sans-serif;font-size:46px;font-weight:700;line-height:1;color:var(--lime);margin:4px 0 6px}
+.sum p{margin:0;font-size:14px;opacity:.8}
+.sum ul{margin:14px 0 0;padding-left:18px;font-size:14px;opacity:.85}
+#bkDone{display:none;border-left:4px solid var(--field);background:var(--bg);border-radius:6px;padding:20px;border:1px solid var(--line)}
+#bkDone.on{display:block}
 /* owner */
 .owner{background:var(--alt)}
 .owner .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -151,6 +180,7 @@ footer small{display:block;max-width:1240px;margin:32px auto 0;padding-top:18px;
   <nav aria-label="Main">
    <a href="/">Home</a>
    <a href="#services">Services</a>
+   <a href="#book">Book mowing</a>
    <a class="hide-s" href="#areas">Service area</a>
    <a class="hide-s" href="#about">About</a>
    <a class="hide-s" href="#contact">Contact</a>
@@ -196,6 +226,86 @@ footer small{display:block;max-width:1240px;margin:32px auto 0;padding-top:18px;
    <p>Residential and commercial. One-time jobs or ongoing maintenance. Every job starts with a free on-site estimate.</p>
   </div>
   <div class="svc" id="svcGrid"></div>
+ </div>
+</section>
+
+<section class="band book" id="book">
+ <div class="wrap">
+  <div class="svhead">
+   <div><p class="kicker">Book online</p><h2>Book your lawn mowing in two minutes.</h2></div>
+   <p>Mowing, edging, string trimming and blowing off drives and walks, priced up front by lot size. Homes, rentals and commercial lots. Need landscaping or cleanup too? Add it below and we'll quote it.</p>
+  </div>
+  <div class="bk">
+   <div>
+    <form id="bkForm" novalidate>
+     <div class="step">
+      <h3><b>1</b>Lot size</h3>
+      <div class="lots">
+       <label class="lot"><input type="radio" name="lot" value="half" required><span class="sz">Up to 1/2 acre</span><span class="pr">$65 <small>per mow</small></span></label>
+       <label class="lot"><input type="radio" name="lot" value="acre"><span class="sz">1/2 to 1 acre</span><span class="pr">$95 <small>per mow</small></span></label>
+       <label class="lot"><input type="radio" name="lot" value="big"><span class="sz">Over 1 acre</span><span class="pr">Free <small>quote</small></span></label>
+      </div>
+     </div>
+     <div class="step">
+      <h3><b>2</b>How often</h3>
+      <div class="seg chips">
+       <label class="chip"><input type="radio" name="freq" value="weekly">Weekly</label>
+       <label class="chip"><input type="radio" name="freq" value="biweekly">Every 2 weeks</label>
+       <label class="chip"><input type="radio" name="freq" value="once">One-time cut</label>
+      </div>
+     </div>
+     <div class="step">
+      <h3><b>3</b>Property</h3>
+      <div class="seg chips">
+       <label class="chip"><input type="radio" name="prop" value="My home">My home</label>
+       <label class="chip"><input type="radio" name="prop" value="Rental - occupied">Rental, occupied</label>
+       <label class="chip"><input type="radio" name="prop" value="Rental - vacant">Rental, vacant</label>
+       <label class="chip"><input type="radio" name="prop" value="Commercial">Commercial</label>
+      </div>
+     </div>
+     <div class="step">
+      <h3><b>4</b>Add anything else? <span style="font:500 15px Barlow,sans-serif;color:var(--soft)">(quoted separately)</span></h3>
+      <div class="chips" id="bkExtras"></div>
+     </div>
+     <div class="step">
+      <h3><b>5</b>Your details</h3>
+      <div style="display:grid;gap:16px">
+       <label class="f">Property address<input id="bAddr" autocomplete="street-address" required></label>
+       <div class="row2">
+        <label class="f">Name<input id="bName" autocomplete="name" required></label>
+        <label class="f">Phone<input id="bPhone" type="tel" autocomplete="tel" required></label>
+       </div>
+       <div class="row2">
+        <label class="f">Email <span style="font-weight:400;color:var(--soft)">(optional)</span><input id="bEmail" type="email" autocomplete="email"></label>
+        <label class="f">Preferred start<input id="bStart" type="date"></label>
+       </div>
+       <label class="f">Notes<textarea id="bNotes" placeholder="Gate code, dogs in the yard, tenant contact, anything we should know"></textarea></label>
+      </div>
+     </div>
+     <p class="err" id="bErr" role="alert"></p>
+     <div><button class="btn dark" type="submit" id="bBtn">Send booking request</button></div>
+    </form>
+    <div id="bkDone" aria-live="polite">
+     <h3>Request received</h3>
+     <p id="bkDoneMsg">Thanks! Brandon will call or text you shortly to confirm your first cut.</p>
+    </div>
+   </div>
+   <aside class="sum" aria-live="polite">
+    <h3>Your mowing plan</h3>
+    <dl>
+     <div><dt>Lot size</dt><dd id="sLot">Choose a lot size</dd></div>
+     <div><dt>How often</dt><dd id="sFreq">Choose how often</dd></div>
+    </dl>
+    <div class="tot" id="sTot">&ndash;</div>
+    <p id="sNote">Pick a lot size to see your price.</p>
+    <ul>
+     <li>Mow, edge, trim and blow off every visit</li>
+     <li>No contracts. Cancel any time</li>
+     <li>Licensed, insured and bonded</li>
+     <li>Pay after the work is done</li>
+    </ul>
+   </aside>
+  </div>
  </div>
 </section>
 
@@ -292,7 +402,7 @@ footer small{display:block;max-width:1240px;margin:32px auto 0;padding-top:18px;
   house:'<path d="M4 15L16 5l12 10v13H4z"/><path d="M13 28v-8h6v8"/>'
  };
  const services = [
-  ['Lawn maintenance','mow','Mowing, edging, string trimming and blowing on a schedule that fits your property.'],
+  ['Lawn maintenance','mow','Mowing, edging, string trimming and blowing on a schedule that fits your property. From $65 per mow. <a href="#book" style="font-weight:600">Book online</a>'],
   ['Landscaping','land','New beds, plantings and full yard makeovers designed around your home.'],
   ['Mulching','mulch','Fresh mulch for beds and tree rings for a clean finish and fewer weeds.'],
   ['Hedge & shrub trimming','hedge','Clean, even shaping for hedges and shrubs of any size.'],
@@ -306,6 +416,47 @@ footer small{display:block;max-width:1240px;margin:32px auto 0;padding-top:18px;
   `<article><svg viewBox="0 0 32 32" aria-hidden="true">${ic[i]}</svg><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
  document.getElementById('chipBox').innerHTML = services.map(([t],n) =>
   `<label class="chip"><input type="checkbox" name="svc" value="${t}" id="svc${n}">${t}</label>`).join('');
+
+ // Online mowing booking
+ {
+  const LOT = {half:['Up to 1/2 acre',65], acre:['1/2 to 1 acre',95], big:['Over 1 acre',null]};
+  const FREQ = {weekly:'Weekly', biweekly:'Every 2 weeks', once:'One-time cut'};
+  const extras = ['Landscaping','Mulching','Hedge & shrub trimming','Leaf removal','Sod installation','Seeding & straw'];
+  document.getElementById('bkExtras').innerHTML = extras.map((t,n) =>
+   `<label class="chip"><input type="checkbox" name="bx" value="${t}">${t}</label>`).join('');
+  const bf = document.getElementById('bkForm'), val = n => (bf.querySelector(`input[name=${n}]:checked`)||{}).value || '';
+  const upd = () => {
+   const l = LOT[val('lot')], q = FREQ[val('freq')];
+   document.getElementById('sLot').textContent = l ? l[0] : 'Choose a lot size';
+   document.getElementById('sFreq').textContent = q || 'Choose how often';
+   document.getElementById('sTot').textContent = !l ? '\u2013' : (l[1] ? '$' + l[1] + ' / mow' : 'Custom quote');
+   document.getElementById('sNote').textContent = !l ? 'Pick a lot size to see your price.' :
+    (l[1] ? (val('freq') === 'weekly' ? 'About $' + Math.round(l[1]*52/12) + ' a month, mowed weekly.' : val('freq') === 'biweekly' ? 'About $' + Math.round(l[1]*26/12) + ' a month, mowed every 2 weeks.' : 'Price per visit.') : 'Lots over an acre get a quick custom quote.');
+  };
+  bf.addEventListener('change', upd); upd();
+  bf.addEventListener('submit', async e => {
+   e.preventDefault();
+   const g = id => document.getElementById(id).value.trim(), err = document.getElementById('bErr');
+   const b = {lot:val('lot'), freq:val('freq'), property:val('prop'), name:g('bName'), phone:g('bPhone'), email:g('bEmail'),
+    address:g('bAddr'), start:g('bStart'), notes:g('bNotes'), extras:[...bf.querySelectorAll('input[name=bx]:checked')].map(x=>x.value)};
+   if (!b.lot) { err.textContent = 'Please choose a lot size.'; return; }
+   if (!b.freq) { err.textContent = 'Please choose how often you want it mowed.'; return; }
+   if (!b.address || !b.name || !b.phone) { err.textContent = 'Please add the address, your name and your phone number.'; return; }
+   err.textContent = ''; const btn = document.getElementById('bBtn'); btn.disabled = true; btn.textContent = 'Sending...';
+   let ok = false;
+   try {
+    const r = await fetch('https://reillys-estimate-api.onrender.com/lawn/book', {method:'POST', headers:{'content-type':'text/plain'}, body:JSON.stringify(b)});
+    ok = r.ok;
+   } catch {}
+   if (window.gtag) gtag('event','lawn_booking',{lot:b.lot, freq:b.freq});
+   bf.style.display = 'none'; const d = document.getElementById('bkDone'); d.classList.add('on');
+   if (!ok) {
+    const m = `Hi Brandon, I'd like to book lawn mowing.\nName: ${b.name}\nPhone: ${b.phone}\nAddress: ${b.address}\nLot: ${LOT[b.lot][0]}\nHow often: ${FREQ[b.freq]}` + (b.extras.length ? `\nAlso quote: ${b.extras.join(', ')}` : '') + (b.notes ? `\nNotes: ${b.notes}` : '');
+    document.getElementById('bkDoneMsg').innerHTML = 'Almost done. Tap below to text your request to Brandon.<br><br><a class="btn dark" href="sms:+16158012496?&body=' + encodeURIComponent(m) + '">Text it to 615-801-2496</a>';
+   }
+   d.scrollIntoView({block:'nearest'});
+  });
+ }
 
  const f = document.getElementById('estForm'), done = document.getElementById('done'), err = document.getElementById('err');
  let msg = '';
